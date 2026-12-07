@@ -1,0 +1,67 @@
+{
+  "source_rows": 25,
+  "source_reference_max_error": {
+    "euclidean": 7.105427357601002e-15,
+    "manhattan": 0,
+    "cosine": 3.3306690738754696e-16
+  },
+  "benchmarks": [
+    {
+      "vectors": 256,
+      "dimensions": 8,
+      "tiled_seconds": 0.0073521309999478035,
+      "row_seconds": 0.007225962999996227,
+      "scipy_seconds": 0.0021094659999789656,
+      "max_error": 8.881784197001252e-16,
+      "full_output_bytes": 524288,
+      "row_block_bytes": 131072,
+      "tile_bytes": 65536,
+      "neighbour_output_bytes": 20480
+    },
+    {
+      "vectors": 1024,
+      "dimensions": 8,
+      "tiled_seconds": 0.11825232000001051,
+      "row_seconds": 0.12922917499997766,
+      "scipy_seconds": 0.04597886499999504,
+      "max_error": 8.881784197001252e-16,
+      "full_output_bytes": 8388608,
+      "row_block_bytes": 524288,
+      "tile_bytes": 65536,
+      "neighbour_output_bytes": 81920
+    },
+    {
+      "vectors": 2048,
+      "dimensions": 8,
+      "tiled_seconds": 0.47735519800005477,
+      "row_seconds": 0.5557920719999743,
+      "scipy_seconds": 0.20522440800004915,
+      "max_error": 8.881784197001252e-16,
+      "full_output_bytes": 33554432,
+      "row_block_bytes": 1048576,
+      "tile_bytes": 65536,
+      "neighbour_output_bytes": 163840
+    },
+    {
+      "vectors": 4096,
+      "dimensions": 8,
+      "tiled_seconds": 1.8926629819999903,
+      "row_seconds": 2.1708089790000145,
+      "scipy_seconds": 0.9029044779999822,
+      "max_error": 8.881784197001252e-16,
+      "full_output_bytes": 134217728,
+      "row_block_bytes": 2097152,
+      "tile_bytes": 65536,
+      "neighbour_output_bytes": 327680
+    }
+  ],
+  "environment": {
+    "python": "3.11.18",
+    "numpy": "2.3.5",
+    "scipy": "1.15.3",
+    "machine": "x86_64"
+  },
+  "query_block": 64,
+  "reference_block": 128,
+  "k": 5
+}
