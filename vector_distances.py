@@ -78,13 +78,17 @@ def distance_blocks(x,y=None,*,metric="euclidean",block_size=128):
         yield rs,_tile(x,y,rs,cs,metric,self_query)
 
 def pairwise(x,y=None,*,metric="euclidean",block_size=128,max_output_bytes=256*1024**2,reference_block_size=256):
-    x=_matrix(x); n=len(x) if y is None else len(_matrix(y))
+    x,y,self_query=_prepare(x,y,metric)
+    b=_positive(block_size,"block_size");c=_positive(reference_block_size,"reference_block_size")
     limit=_positive(max_output_bytes,"max_output_bytes")
-    if len(x)*n*8>limit: raise MemoryError("Use distance_tiles or nearest instead.")
+    if len(x)*len(y)*8>limit: raise MemoryError("Use distance_tiles or nearest instead.")
     # Preallocate rather than hold every row block and concatenate a second copy.
-    result=np.empty((len(x),n),dtype=np.float64)
-    for rs,cs,d in distance_tiles(x,y,metric=metric,block_size=block_size,reference_block_size=reference_block_size):
-        result[rs,cs]=d
+    result=np.empty((len(x),len(y)),dtype=np.float64)
+    for i in range(0,len(x),b):
+        rs=slice(i,min(i+b,len(x)))
+        for j in range(0,len(y),c):
+            cs=slice(j,min(j+c,len(y)))
+            result[rs,cs]=_tile(x,y,rs,cs,metric,self_query)
     return result
 
 def nearest(x,y=None,*,k=1,metric="euclidean",block_size=128,reference_block_size=256):

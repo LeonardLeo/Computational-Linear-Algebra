@@ -57,4 +57,24 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):pairwise([[1]],[[1,2]])
         with self.assertRaises(ValueError):pairwise([[1]],max_output_bytes=0)
         with self.assertRaises(ValueError):nearest([[1]])
+    def test_noncontiguous_and_explicit_self(self):
+        rng=np.random.default_rng(7)
+        x=rng.normal(size=(15,8))[::2,::2]
+        original=x.copy()
+        for metric,ref in [("euclidean","euclidean"),("manhattan","cityblock"),("cosine","cosine")]:
+            expected=cdist(x,x,ref)
+            for b,c in [(1,1),(3,5),(30,30)]:
+                actual=pairwise(x,metric=metric,block_size=b,reference_block_size=c)
+                np.testing.assert_allclose(actual,expected,atol=1e-12)
+                np.testing.assert_array_equal(actual.diagonal(),0)
+                d,i=nearest(x,x,k=len(x),metric=metric,block_size=b,reference_block_size=c)
+                np.testing.assert_array_equal(i[:,0],np.arange(len(x)))
+                np.testing.assert_allclose(d,np.take_along_axis(expected,i,axis=1),atol=1e-12)
+        np.testing.assert_array_equal(x,original)
+    def test_cosine_extremes_and_antipodes(self):
+        for scale in [1e-300,1e300]:
+            x=np.array([[scale,scale],[-scale,-scale],[scale,-scale]])
+            expected=[[0,2,1],[2,0,1],[1,1,0]]
+            np.testing.assert_allclose(pairwise(x,metric="cosine",reference_block_size=1),expected,atol=1e-14)
+        np.testing.assert_allclose(pairwise([[1e308,1e308],[0,0]])[0,1]/1e308,np.sqrt(2))
 if __name__=="__main__":unittest.main()

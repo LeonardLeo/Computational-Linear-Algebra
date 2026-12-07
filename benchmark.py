@@ -36,8 +36,8 @@ def render(report,out):
     ink="#dce9f3";muted="#a2b4c5";cyan="#62d4ed";amber="#ffba69";bg="#101b29";panel="#162638"
     fig=plt.figure(figsize=(13,8),facecolor=bg)
     fig.text(.07,.94,"NUMERICAL COMPUTING  /  EXACT NEIGHBOUR SEARCH",fontsize=12,color=cyan,weight="bold")
-    fig.text(.07,.87,"Bound the distance tile, not the search",fontsize=26,color=ink,weight="bold")
-    fig.text(.07,.82,"Float64 · 8 features · k = 5 · exhaustive search · three timed runs per method",fontsize=11,color=muted)
+    fig.text(.07,.87,"Exact search with bounded distance tiles",fontsize=26,color=ink,weight="bold")
+    fig.text(.07,.82,"Float64 | 8 features | k = 5 | exhaustive search | median of three timed runs",fontsize=11,color=muted)
     def axes(bounds,title):
         ax=fig.add_axes(bounds,facecolor=panel)
         ax.set_title(title,loc="left",color=ink,fontsize=13,weight="bold",pad=12)
@@ -51,14 +51,15 @@ def render(report,out):
         ax.plot(n,[r[key]/1024 for r in rows],marker=marker,label=label,color=color,lw=2)
     ax.set(xscale="log",yscale="log",xlabel="Vectors",ylabel="Array size (KiB)")
     ax.set_xticks(n,n);ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    ax.legend(frameon=False,labelcolor=ink,fontsize=9)
+    ax.legend(frameon=False,labelcolor=ink,fontsize=9,loc="upper left")
+    ax.annotate("64 KiB per tile",xy=(n[-1],rows[-1]["tile_bytes"]/1024),xytext=(-12,12),textcoords="offset points",ha="right",color=cyan,fontsize=10)
     ax2=axes([.60,.24,.33,.48],"02  Measured search time")
     for key,label,color,marker in [("tiled_seconds","Tiled search",cyan,"D"),("row_seconds","Row-only search",amber,"s"),("scipy_seconds","SciPy + stable sort",muted,"o")]:
         ax2.plot(n,[r[key]*1000 for r in rows],marker=marker,label=label,color=color,lw=2)
     ax2.set(xscale="log",yscale="log",xlabel="Vectors",ylabel="Median elapsed time (ms)")
     ax2.set_xticks(n,n);ax2.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    ax2.legend(frameon=False,labelcolor=ink,fontsize=9)
-    fig.text(.07,.10,"Storage covers one distance array only, not all allocations or process peak memory.",color=muted,fontsize=10)
+    ax2.legend(frameon=False,labelcolor=ink,fontsize=9,loc="upper left")
+    fig.text(.07,.10,"Storage covers one distance array only, not candidate arrays, outputs or process peak memory.",color=muted,fontsize=10)
     fig.text(.07,.065,"Timing is runner-specific. All reference indices and distances are checked before reporting.",color=muted,fontsize=10)
     fig.savefig(out/"tiled_benchmark.png",dpi=160,facecolor=bg);plt.close(fig)
 
