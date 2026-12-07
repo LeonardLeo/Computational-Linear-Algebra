@@ -33,3 +33,7 @@ The [original-data and benchmark run](https://github.com/LeonardLeo/Computationa
 | 2,000 | 32,000,000 bytes | 1,024,000 bytes |
 
 The full implementation was slower than SciPy in the recorded runner benchmark; the toolkit's primary advantages are transparency and blockwise consumption rather than superior raw speed. Array sizes exclude temporary allocations. Full matrix assembly retains quadratic storage; use the iterator or nearest-neighbour interface when full output is unnecessary.
+
+## Generated figures
+
+![distance storage](docs/figures/distance_storage.jpg)
